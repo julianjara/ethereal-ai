@@ -38,14 +38,27 @@ python hello.py
 
 Expected output: a short greeting from the model.
 
-## How it maps to the course
+## Every time you want to play with the model again
 
-| Course | This repo |
-|---|---|
-| Jupyter `%pip install` | virtualenv + `requirements.txt` |
-| `.env` with real API key | `.env` with `ANTHROPIC_BASE_URL` pointing to Ollama and a dummy key |
-| `model = "claude-haiku-4-5"` | `MODEL` in `.env` (a local model) |
-| `client.messages.create(...)` | unchanged |
+The Ollama service is not enabled at boot, so after a restart (or whenever
+it has been stopped) run these steps:
+
+```bash
+# Start Ollama
+sudo systemctl start ollama
+
+# Go to your project
+cd ~/playground/Ethereal/ethereal-ai
+
+# Verify the API is responding
+curl http://localhost:11434/api/version
+
+# Activate Python environment
+source .venv/bin/activate
+
+# Run the app
+python hello.py
+```
 
 ## Files
 

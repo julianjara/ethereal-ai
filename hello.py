@@ -10,7 +10,7 @@ message = client.messages.create(
     messages=[
         {
             "role": "user",
-            "content": "Say hello in one short sentence."
+            "content": "What is Quantum computing? answer in one sentence."
         }
     ],
 )
